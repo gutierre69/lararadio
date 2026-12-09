@@ -29,6 +29,18 @@
       <height>181</height>
      </rect>
     </property>
+    <property name="selectionMode">
+     <enum>QAbstractItemView::SelectionMode::ExtendedSelection</enum>
+    </property>
+    <property name="selectionBehavior">
+     <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+    </property>
+    <property name="accessibleName">
+     <string>Músicas</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Lista de músicas disponíveis. Use as setas para navegar.</string>
+    </property>
    </widget>
    <widget class="QTreeWidget" name="audio_list">
     <property name="geometry">
@@ -38,6 +50,12 @@
       <width>501</width>
       <height>361</height>
      </rect>
+    </property>
+    <property name="accessibleName">
+     <string>Playlist</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Itens da playlist. Use as setas para navegar; Delete remove o item selecionado.</string>
     </property>
     <property name="showDropIndicator" stdset="0">
      <bool>false</bool>
@@ -55,7 +73,7 @@
      <bool>true</bool>
     </property>
     <property name="selectionMode">
-     <enum>QAbstractItemView::SelectionMode::SingleSelection</enum>
+     <enum>QAbstractItemView::SelectionMode::ExtendedSelection</enum>
     </property>
     <property name="selectionBehavior">
      <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
@@ -103,6 +121,12 @@
        <height>51</height>
       </rect>
      </property>
+     <property name="accessibleName">
+      <string>Faixa atual</string>
+     </property>
+     <property name="accessibleDescription">
+      <string>Nome da faixa que está sendo reproduzida.</string>
+     </property>
      <property name="font">
       <font>
        <pointsize>13</pointsize>
@@ -127,6 +151,12 @@
        <width>101</width>
        <height>41</height>
       </rect>
+     </property>
+     <property name="accessibleName">
+      <string>Tempo restante</string>
+     </property>
+     <property name="accessibleDescription">
+      <string>Tempo restante da faixa atual.</string>
      </property>
      <property name="font">
       <font>
@@ -156,6 +186,12 @@ li.checked::marker { content: &quot;\2612&quot;; }
        <width>111</width>
        <height>41</height>
       </rect>
+     </property>
+     <property name="accessibleName">
+      <string>Horário de término</string>
+     </property>
+     <property name="accessibleDescription">
+      <string>Horário previsto para o fim da faixa atual.</string>
      </property>
      <property name="font">
       <font>
@@ -330,6 +366,12 @@ li.checked::marker { content: &quot;\2612&quot;; }
        <height>51</height>
       </rect>
      </property>
+     <property name="accessibleName">
+      <string>Próxima faixa</string>
+     </property>
+     <property name="accessibleDescription">
+      <string>Nome da próxima faixa da playlist.</string>
+     </property>
      <property name="font">
       <font>
        <pointsize>13</pointsize>
@@ -346,6 +388,15 @@ li.checked::marker { content: &quot;\2612&quot;; }
       <width>41</width>
       <height>26</height>
      </rect>
+    </property>
+    <property name="accessibleName">
+     <string>Reproduzir</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Reproduz a playlist ou retoma a faixa pausada. Atalhos: Espaço ou Enter.</string>
+    </property>
+    <property name="toolTip">
+     <string>Reproduzir (Espaço / Enter)</string>
     </property>
     <property name="text">
      <string notr="true"/>
@@ -364,6 +415,15 @@ li.checked::marker { content: &quot;\2612&quot;; }
       <height>26</height>
      </rect>
     </property>
+    <property name="accessibleName">
+     <string>Parar</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Para a reprodução. Atalho: S.</string>
+    </property>
+    <property name="toolTip">
+     <string>Parar (S)</string>
+    </property>
     <property name="text">
      <string notr="true"/>
     </property>
@@ -381,6 +441,15 @@ li.checked::marker { content: &quot;\2612&quot;; }
       <height>26</height>
      </rect>
     </property>
+    <property name="accessibleName">
+     <string>Próxima faixa</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Pula para a próxima faixa da playlist. Atalho: N.</string>
+    </property>
+    <property name="toolTip">
+     <string>Próxima faixa (N)</string>
+    </property>
     <property name="text">
      <string/>
     </property>
@@ -397,6 +466,12 @@ li.checked::marker { content: &quot;\2612&quot;; }
       <width>161</width>
       <height>41</height>
      </rect>
+    </property>
+    <property name="accessibleDescription">
+     <string>Horário atual do sistema. Clique para tocar o anúncio da hora.</string>
+    </property>
+    <property name="toolTip">
+     <string>Horário atual — clique para tocar a hora</string>
     </property>
     <property name="font">
      <font>
@@ -435,6 +510,12 @@ li.checked::marker { content: &quot;\2612&quot;; }
       <height>20</height>
      </rect>
     </property>
+    <property name="accessibleName">
+     <string>Progresso da faixa</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Arraste ou use as setas para avançar e voltar na faixa atual.</string>
+    </property>
     <property name="orientation">
      <enum>Qt::Orientation::Horizontal</enum>
     </property>
@@ -453,6 +534,12 @@ li.checked::marker { content: &quot;\2612&quot;; }
       <width>41</width>
       <height>81</height>
      </rect>
+    </property>
+    <property name="accessibleName">
+     <string>Volume da música durante a fala</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Define o volume da música enquanto o microfone está ativo.</string>
     </property>
     <property name="styleSheet">
      <string notr="true">QSlider::groove:vertical {
@@ -479,7 +566,7 @@ QSlider::add-page:vertical {
      <number>100</number>
     </property>
     <property name="value">
-     <number>50</number>
+     <number>35</number>
     </property>
     <property name="orientation">
      <enum>Qt::Orientation::Vertical</enum>
@@ -493,6 +580,15 @@ QSlider::add-page:vertical {
       <width>51</width>
       <height>41</height>
      </rect>
+    </property>
+    <property name="accessibleName">
+     <string>Microfone</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Liga ou desliga o microfone. Atalhos: T ou F8.</string>
+    </property>
+    <property name="toolTip">
+     <string>Microfone (T / F8)</string>
     </property>
     <property name="text">
      <string/>
@@ -517,6 +613,15 @@ QSlider::add-page:vertical {
       <height>26</height>
      </rect>
     </property>
+    <property name="accessibleName">
+     <string>Adicionar à playlist</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Adiciona o arquivo selecionado em Músicas ou Vinhetas à playlist. Atalho: Alt+seta direita.</string>
+    </property>
+    <property name="toolTip">
+     <string>Adicionar à playlist</string>
+    </property>
     <property name="text">
      <string/>
     </property>
@@ -533,6 +638,15 @@ QSlider::add-page:vertical {
       <width>31</width>
       <height>26</height>
      </rect>
+    </property>
+    <property name="accessibleName">
+     <string>Remover da playlist</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Remove o item selecionado da playlist. Atalho: Delete.</string>
+    </property>
+    <property name="toolTip">
+     <string>Remover da playlist (Del)</string>
     </property>
     <property name="text">
      <string/>
@@ -551,6 +665,15 @@ QSlider::add-page:vertical {
       <height>26</height>
      </rect>
     </property>
+    <property name="accessibleName">
+     <string>Inserir hora certa</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Adiciona um item Hora Certa à playlist.</string>
+    </property>
+    <property name="toolTip">
+     <string>Inserir Hora Certa</string>
+    </property>
     <property name="text">
      <string/>
     </property>
@@ -567,6 +690,18 @@ QSlider::add-page:vertical {
       <width>461</width>
       <height>131</height>
      </rect>
+    </property>
+    <property name="selectionMode">
+     <enum>QAbstractItemView::SelectionMode::ExtendedSelection</enum>
+    </property>
+    <property name="selectionBehavior">
+     <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+    </property>
+    <property name="accessibleName">
+     <string>Vinhetas e comerciais</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Lista de vinhetas e comerciais. Use as setas para navegar.</string>
     </property>
    </widget>
    <widget class="QLabel" name="label">
@@ -620,7 +755,7 @@ QSlider::add-page:vertical {
      </font>
     </property>
     <property name="text">
-     <string>Botoeira</string>
+     <string>Cartucheira</string>
     </property>
     <property name="alignment">
      <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
@@ -670,6 +805,29 @@ QSlider::add-page:vertical {
     <addaction name="separator"/>
     <addaction name="actionClearAudioList"/>
    </widget>
+   <widget class="QMenu" name="menuReproducao">
+    <property name="title">
+     <string>Reprodução</string>
+    </property>
+    <addaction name="actionPlay"/>
+    <addaction name="actionPause"/>
+    <addaction name="actionResume"/>
+    <addaction name="actionStop"/>
+    <addaction name="actionNext"/>
+    <addaction name="actionTalk"/>
+    <addaction name="separator"/>
+    <addaction name="actionAddItem"/>
+    <addaction name="actionRemoveItem"/>
+   </widget>
+   <widget class="QMenu" name="menuNavegacao">
+    <property name="title">
+     <string>Navegação</string>
+    </property>
+    <addaction name="actionFocusJingles"/>
+    <addaction name="actionFocusMusic"/>
+    <addaction name="actionFocusPlaylist"/>
+    <addaction name="actionFocusCart"/>
+   </widget>
    <widget class="QMenu" name="menuMedia">
     <property name="title">
      <string>Media</string>
@@ -690,6 +848,8 @@ QSlider::add-page:vertical {
    <addaction name="menuArquivo"/>
    <addaction name="menuEditar"/>
    <addaction name="menuLista"/>
+   <addaction name="menuReproducao"/>
+   <addaction name="menuNavegacao"/>
    <addaction name="menuMedia"/>
    <addaction name="menuAjuda"/>
   </widget>
@@ -710,6 +870,9 @@ QSlider::add-page:vertical {
    <property name="text">
     <string>Configurações</string>
    </property>
+   <property name="shortcut">
+    <string>Ctrl+,</string>
+   </property>
   </action>
   <action name="actionLoadPlaylist">
    <property name="icon">
@@ -719,6 +882,9 @@ QSlider::add-page:vertical {
    <property name="text">
     <string>Ler</string>
    </property>
+   <property name="shortcut">
+    <string>Ctrl+O</string>
+   </property>
   </action>
   <action name="actionSavePlaylist">
    <property name="icon">
@@ -727,6 +893,9 @@ QSlider::add-page:vertical {
    </property>
    <property name="text">
     <string>Salvar</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+S</string>
    </property>
   </action>
   <action name="actionAddMedia">
@@ -745,6 +914,9 @@ QSlider::add-page:vertical {
    <property name="text">
     <string>Sair</string>
    </property>
+   <property name="shortcut">
+    <string>Ctrl+Q</string>
+   </property>
   </action>
   <action name="actionClearAudioList">
    <property name="icon">
@@ -753,6 +925,155 @@ QSlider::add-page:vertical {
    </property>
    <property name="text">
     <string>Apagar Tudo</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+N</string>
+   </property>
+  </action>
+  <action name="actionPlay">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/images/icons/media-playback-start.svg</normaloff>:/images/icons/media-playback-start.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Reproduzir / Parar</string>
+   </property>
+   <property name="shortcut">
+    <string>Space</string>
+   </property>
+  </action>
+  <action name="actionPause">
+   <property name="icon">
+    <iconset theme="media-playback-pause"/>
+   </property>
+   <property name="text">
+    <string>Pausar / Retomar</string>
+   </property>
+   <property name="shortcut">
+    <string>P</string>
+   </property>
+  </action>
+  <action name="actionResume">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/images/icons/media-playback-start.svg</normaloff>:/images/icons/media-playback-start.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Reproduzir / Retomar</string>
+   </property>
+   <property name="shortcut">
+    <string>Return</string>
+   </property>
+  </action>
+  <action name="actionStop">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/images/icons/media-playback-stop.svg</normaloff>:/images/icons/media-playback-stop.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Parar</string>
+   </property>
+   <property name="shortcut">
+    <string>S</string>
+   </property>
+  </action>
+  <action name="actionNext">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/images/icons/media-skip-forward.svg</normaloff>:/images/icons/media-skip-forward.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Próxima</string>
+   </property>
+   <property name="shortcut">
+    <string>N</string>
+   </property>
+  </action>
+  <action name="actionTalk">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/images/icons/audio-input-microphone.svg</normaloff>:/images/icons/audio-input-microphone.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Microfone</string>
+   </property>
+   <property name="shortcut">
+    <string>T</string>
+   </property>
+  </action>
+  <action name="actionAddItem">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/images/icons/list-add.svg</normaloff>:/images/icons/list-add.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Adicionar à playlist</string>
+   </property>
+   <property name="toolTip">
+    <string>Adicionar à playlist (Alt+→)</string>
+   </property>
+   <property name="shortcut">
+    <string>Alt+Right</string>
+   </property>
+  </action>
+  <action name="actionRemoveItem">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/images/icons/list-remove.svg</normaloff>:/images/icons/list-remove.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Remover da playlist</string>
+   </property>
+  </action>
+  <action name="actionFocusJingles">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/images/icons/audio-x-mpegurl.png</normaloff>:/images/icons/audio-x-mpegurl.png</iconset>
+   </property>
+   <property name="text">
+    <string>Vinhetas e comerciais</string>
+   </property>
+   <property name="shortcut">
+    <string>F3</string>
+   </property>
+  </action>
+  <action name="actionFocusMusic">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/images/icons/audio-x-generic.png</normaloff>:/images/icons/audio-x-generic.png</iconset>
+   </property>
+   <property name="text">
+    <string>Músicas</string>
+   </property>
+   <property name="shortcut">
+    <string>F4</string>
+   </property>
+  </action>
+  <action name="actionFocusPlaylist">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/images/icons/audio-x-mpegurl.png</normaloff>:/images/icons/audio-x-mpegurl.png</iconset>
+   </property>
+   <property name="text">
+    <string>Playlist</string>
+   </property>
+   <property name="shortcut">
+    <string>F6</string>
+   </property>
+  </action>
+  <action name="actionFocusCart">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/images/icons/preferences-desktop-sound.svg</normaloff>:/images/icons/preferences-desktop-sound.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Cartucheira</string>
+   </property>
+   <property name="toolTip">
+    <string>Ir para a cartucheira e navegar com as setas</string>
+   </property>
+   <property name="shortcut">
+    <string>F9</string>
    </property>
   </action>
   <action name="actionLanguagePTBR">

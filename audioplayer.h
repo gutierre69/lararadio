@@ -17,11 +17,15 @@ class AudioPlayer: public QObject
 
         float fadeFactor = 0.2f;
         float maxVolume = 1.0f;
+        // Step used by the current transition when it must not follow the
+        // playlist crossfade speed (microphone duck). Zero means default.
+        float fadeStepOverride = 0.0f;
 
         AudioPlayer();
         ~AudioPlayer();
         void Reset();
         void Play();
+        void Pause();
         void Stop();
         void addMedia(QString file);
         void Seek(int mseconds);
@@ -31,8 +35,12 @@ class AudioPlayer: public QObject
         bool isPlaying();
         bool isPaused();
         bool isStopped();
+        bool isFadingOut() const { return _fadeOut; }
         qreal getVolume();
         void setVolume(float volume);
+        // durationMs > 0 uses a dedicated transition time for this target
+        // (the microphone duck) instead of the playlist crossfade speed.
+        void setVolumeTarget(float volume, bool animate = true, int durationMs = -1);
         void fadeOut();
         void fadeIn();
         void fade();

@@ -7,8 +7,11 @@
     <x>0</x>
     <y>0</y>
     <width>708</width>
-    <height>514</height>
+    <height>752</height>
    </rect>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QPushButton:focus { border: 2px solid #55aaff; }</string>
   </property>
   <property name="windowTitle">
    <string>Dialog</string>
@@ -17,7 +20,7 @@
    <property name="geometry">
     <rect>
      <x>470</x>
-     <y>470</y>
+     <y>710</y>
      <width>221</width>
      <height>32</height>
     </rect>
@@ -53,6 +56,12 @@
       <height>27</height>
      </rect>
     </property>
+    <property name="accessibleName">
+     <string>Duração do FadeIn e FadeOut</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Duração em segundos do FadeIn e FadeOut.</string>
+    </property>
    </widget>
    <widget class="QLabel" name="label">
     <property name="geometry">
@@ -62,6 +71,9 @@
       <width>251</width>
       <height>18</height>
      </rect>
+    </property>
+    <property name="buddy">
+     <cstring>fadeInOut</cstring>
     </property>
     <property name="text">
      <string>Sobrepôr Áudios (FadeIn e FadeOut)</string>
@@ -141,6 +153,12 @@
       <height>27</height>
      </rect>
     </property>
+    <property name="accessibleName">
+     <string>Velocidade do FadeIn e FadeOut</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Velocidade do FadeIn e FadeOut.</string>
+    </property>
    </widget>
    <widget class="QLabel" name="label_3">
     <property name="geometry">
@@ -163,6 +181,9 @@
       <width>271</width>
       <height>18</height>
      </rect>
+    </property>
+    <property name="buddy">
+     <cstring>speedFade</cstring>
     </property>
     <property name="text">
      <string>Velocidade do FadeIn e Out</string>
@@ -190,6 +211,12 @@
       <height>26</height>
      </rect>
     </property>
+    <property name="accessibleName">
+     <string>Diretório de Músicas</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Caminho da pasta de músicas.</string>
+    </property>
    </widget>
    <widget class="QLabel" name="label_5">
     <property name="geometry">
@@ -199,6 +226,9 @@
       <width>151</width>
       <height>18</height>
      </rect>
+    </property>
+    <property name="buddy">
+     <cstring>music_path</cstring>
     </property>
     <property name="font">
      <font>
@@ -218,6 +248,12 @@
       <height>26</height>
      </rect>
     </property>
+    <property name="accessibleName">
+     <string>Diretório de Vinhetas</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Caminho da pasta de vinhetas.</string>
+    </property>
    </widget>
    <widget class="QLabel" name="label_6">
     <property name="geometry">
@@ -227,6 +263,9 @@
       <width>221</width>
       <height>18</height>
      </rect>
+    </property>
+    <property name="buddy">
+     <cstring>jingle_path</cstring>
     </property>
     <property name="font">
      <font>
@@ -246,6 +285,12 @@
       <height>26</height>
      </rect>
     </property>
+    <property name="accessibleName">
+     <string>Diretório de Horas</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Caminho da pasta de horas.</string>
+    </property>
    </widget>
    <widget class="QLabel" name="label_7">
     <property name="geometry">
@@ -255,6 +300,9 @@
       <width>221</width>
       <height>18</height>
      </rect>
+    </property>
+    <property name="buddy">
+     <cstring>time_path</cstring>
     </property>
     <property name="font">
      <font>
@@ -274,11 +322,21 @@
       <height>26</height>
      </rect>
     </property>
+    <property name="accessibleName">
+     <string>Escolher diretório de músicas</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Abre o seletor de pasta para o diretório de músicas.</string>
+    </property>
+    <property name="toolTip">
+     <string>Escolher diretório de músicas</string>
+    </property>
     <property name="text">
      <string/>
     </property>
     <property name="icon">
-     <iconset theme="folder"/>
+     <iconset resource="resources.qrc">
+      <normaloff>:/images/icons/folder.png</normaloff>:/images/icons/folder.png</iconset>
     </property>
    </widget>
    <widget class="QPushButton" name="btn_searchJinglePath">
@@ -290,11 +348,21 @@
       <height>26</height>
      </rect>
     </property>
+    <property name="accessibleName">
+     <string>Escolher diretório de vinhetas</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Abre o seletor de pasta para o diretório de vinhetas.</string>
+    </property>
+    <property name="toolTip">
+     <string>Escolher diretório de vinhetas</string>
+    </property>
     <property name="text">
      <string/>
     </property>
     <property name="icon">
-     <iconset theme="folder"/>
+     <iconset resource="resources.qrc">
+      <normaloff>:/images/icons/folder.png</normaloff>:/images/icons/folder.png</iconset>
     </property>
    </widget>
    <widget class="QPushButton" name="btn_searchTimePath">
@@ -306,11 +374,359 @@
       <height>26</height>
      </rect>
     </property>
+    <property name="accessibleName">
+     <string>Escolher diretório de horas</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Abre o seletor de pasta para o diretório de horas.</string>
+    </property>
+    <property name="toolTip">
+     <string>Escolher diretório de horas</string>
+    </property>
     <property name="text">
      <string/>
     </property>
     <property name="icon">
-     <iconset theme="folder"/>
+     <iconset resource="resources.qrc">
+      <normaloff>:/images/icons/folder.png</normaloff>:/images/icons/folder.png</iconset>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QGroupBox" name="groupBox_3">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>460</y>
+     <width>681</width>
+     <height>210</height>
+    </rect>
+   </property>
+   <property name="title">
+    <string>Gravação da sessão</string>
+   </property>
+   <widget class="QCheckBox" name="startOnPlay">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>28</y>
+      <width>330</width>
+      <height>24</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Iniciar a gravação no primeiro play</string>
+    </property>
+    <property name="accessibleName">
+     <string>Iniciar a gravação no primeiro play</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Quando marcado, a gravação começa automaticamente na primeira reprodução e termina ao fechar o LaraRadio.</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_recording_path">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>58</y>
+      <width>300</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="buddy">
+     <cstring>recording_path</cstring>
+    </property>
+    <property name="text">
+     <string>Pasta das gravações</string>
+    </property>
+   </widget>
+   <widget class="QLineEdit" name="recording_path">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>78</y>
+      <width>400</width>
+      <height>26</height>
+     </rect>
+    </property>
+    <property name="accessibleName">
+     <string>Pasta das gravações</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Pasta onde os arquivos WAV e o log CSV da sessão serão salvos.</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_searchRecordingPath">
+    <property name="geometry">
+     <rect>
+      <x>420</x>
+      <y>78</y>
+      <width>51</width>
+      <height>26</height>
+     </rect>
+    </property>
+    <property name="accessibleName">
+     <string>Escolher pasta das gravações</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Abre o seletor de pasta para as gravações da sessão.</string>
+    </property>
+    <property name="toolTip">
+     <string>Escolher pasta das gravações</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="icon">
+     <iconset resource="resources.qrc">
+      <normaloff>:/images/icons/folder.png</normaloff>:/images/icons/folder.png</iconset>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_sampleRate">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>112</y>
+      <width>180</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="buddy">
+     <cstring>recording_sampleRate</cstring>
+    </property>
+    <property name="text">
+     <string>Taxa de amostragem</string>
+    </property>
+   </widget>
+   <widget class="QComboBox" name="recording_sampleRate">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>132</y>
+      <width>121</width>
+      <height>28</height>
+     </rect>
+    </property>
+    <property name="accessibleName">
+     <string>Taxa de amostragem</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Taxa de amostragem do arquivo de gravação.</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_channels">
+    <property name="geometry">
+     <rect>
+      <x>160</x>
+      <y>112</y>
+      <width>140</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="buddy">
+     <cstring>recording_channels</cstring>
+    </property>
+    <property name="text">
+     <string>Canais</string>
+    </property>
+   </widget>
+   <widget class="QComboBox" name="recording_channels">
+    <property name="geometry">
+     <rect>
+      <x>160</x>
+      <y>132</y>
+      <width>121</width>
+      <height>28</height>
+     </rect>
+    </property>
+    <property name="accessibleName">
+     <string>Canais da gravação</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Mono ou estéreo.</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_split">
+    <property name="geometry">
+     <rect>
+      <x>300</x>
+      <y>112</y>
+      <width>180</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="buddy">
+     <cstring>recording_split</cstring>
+    </property>
+    <property name="text">
+     <string>Dividir em blocos (min)</string>
+    </property>
+   </widget>
+   <widget class="QSpinBox" name="recording_split">
+    <property name="geometry">
+     <rect>
+      <x>300</x>
+      <y>132</y>
+      <width>121</width>
+      <height>28</height>
+     </rect>
+    </property>
+    <property name="minimum">
+     <number>1</number>
+    </property>
+    <property name="maximum">
+     <number>120</number>
+    </property>
+    <property name="value">
+     <number>60</number>
+    </property>
+    <property name="accessibleName">
+     <string>Dividir em blocos</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Duração de cada bloco de gravação, em minutos.</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_minFree">
+    <property name="geometry">
+     <rect>
+      <x>440</x>
+      <y>112</y>
+      <width>231</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="buddy">
+     <cstring>recording_minFree</cstring>
+    </property>
+    <property name="text">
+     <string>Espaço mínimo livre (MB)</string>
+    </property>
+   </widget>
+   <widget class="QSpinBox" name="recording_minFree">
+    <property name="geometry">
+     <rect>
+      <x>440</x>
+      <y>132</y>
+      <width>231</width>
+      <height>28</height>
+     </rect>
+    </property>
+    <property name="minimum">
+     <number>64</number>
+    </property>
+    <property name="maximum">
+     <number>102400</number>
+    </property>
+    <property name="singleStep">
+     <number>128</number>
+    </property>
+    <property name="value">
+     <number>1024</number>
+    </property>
+    <property name="accessibleName">
+     <string>Espaço mínimo livre</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Espaço livre mínimo, em megabytes, exigido antes e durante a gravação.</string>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="writeLog">
+    <property name="geometry">
+     <rect>
+      <x>350</x>
+      <y>28</y>
+      <width>321</width>
+      <height>24</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Gravar log CSV da sessão</string>
+    </property>
+    <property name="checked">
+     <bool>true</bool>
+    </property>
+    <property name="accessibleName">
+     <string>Gravar log CSV da sessão</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Grava um arquivo CSV com o horário, as faixas e os eventos da sessão.</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_openRecordings">
+    <property name="geometry">
+     <rect>
+      <x>480</x>
+      <y>78</y>
+      <width>191</width>
+      <height>26</height>
+     </rect>
+    </property>
+    <property name="accessibleName">
+     <string>Abrir pasta de gravações</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Abre a pasta onde as gravações são salvas.</string>
+    </property>
+    <property name="text">
+     <string>Abrir pasta</string>
+    </property>
+    <property name="icon">
+     <iconset resource="resources.qrc">
+      <normaloff>:/images/icons/folder.png</normaloff>:/images/icons/folder.png</iconset>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="recording_micEnabled">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>170</y>
+      <width>190</width>
+      <height>24</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Incluir microfone</string>
+    </property>
+    <property name="checked">
+     <bool>true</bool>
+    </property>
+    <property name="accessibleName">
+     <string>Incluir o microfone na gravação</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Quando marcado, a voz do microfone é somada ao áudio da sessão enquanto o microfone está ligado.</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_micDevice">
+    <property name="geometry">
+     <rect>
+      <x>210</x>
+      <y>173</y>
+      <width>90</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="buddy">
+     <cstring>recording_micDevice</cstring>
+    </property>
+    <property name="text">
+     <string>Dispositivo</string>
+    </property>
+   </widget>
+   <widget class="QComboBox" name="recording_micDevice">
+    <property name="geometry">
+     <rect>
+      <x>300</x>
+      <y>168</y>
+      <width>361</width>
+      <height>28</height>
+     </rect>
+    </property>
+    <property name="accessibleName">
+     <string>Dispositivo de microfone</string>
+    </property>
+    <property name="accessibleDescription">
+     <string>Dispositivo de entrada usado para gravar a voz. O padrão do sistema acompanha a configuração de áudio do computador.</string>
     </property>
    </widget>
   </widget>
@@ -318,7 +734,7 @@
    <property name="geometry">
     <rect>
      <x>10</x>
-     <y>480</y>
+     <y>682</y>
      <width>431</width>
      <height>18</height>
     </rect>

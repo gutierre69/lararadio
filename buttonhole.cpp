@@ -1,9 +1,10 @@
 #include "buttonhole.h"
 
-#include <QMenu>
-#include <QAction>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QResizeEvent>
 #include <QTimer>
-#include <QFileDialog>
 
 ButtonHole::ButtonHole(QWidget *parent) : QWidget(parent)
 {
@@ -19,12 +20,25 @@ ButtonHole::ButtonHole(QWidget *parent) : QWidget(parent)
     button->resize( width, height );
 
     button->setContextMenuPolicy(Qt::CustomContextMenu);
-    connect(button, &QPushButton::customContextMenuRequested, this, [=](const QPoint& pos) { bntContextMenu(pos); });
+    connect(button, &QPushButton::customContextMenuRequested, this, [=](const QPoint& pos) {
+        button->setFocus(Qt::MouseFocusReason);
+        emit contextMenuRequested(button->mapToGlobal(pos));
+    });
     connect(button, &QPushButton::clicked, this, [=]() { buttonHoleClick(); });
+
+    connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
+        if (status == QMediaPlayer::EndOfMedia)
+            emit playbackStopped();
+    });
 
     QTimer *timer = new QTimer(this);
     connect(timer, &QTimer::timeout, this, &ButtonHole::flash);
     timer->start(300);
+}
+
+void ButtonHole::setBuffer(QAudioBufferOutput *output)
+{
+    player->setAudioBufferOutput(output);
 }
 
 void ButtonHole::setPositon(int newX, int newY)
@@ -36,61 +50,84 @@ void ButtonHole::setBtnText(QString newText)
 {
     text = newText;
     button->setText( text );
+    updateAccessibility();
+    updateAppearance();
 }
 
-void ButtonHole::bntContextMenu(QPoint pos)
+QString ButtonHole::audioPath() const
 {
-    QMenu *menu = new QMenu(this);
+    if (text.isEmpty())
+        return QString();
+    return settings->value("buttonhole/btn_" + text).toString();
+}
 
-    QAction* loadAudio = new QAction(QIcon(":/images/icons/go-bottom.svg"), "Carregar Áudio", this);
-    QAction* playAudio = new QAction(QIcon(":/images/icons/media-playback-start.svg"), "Tocar Áudio", this);
-    QAction* stopAudio = new QAction(QIcon(":/images/icons/media-playback-stop.svg"), "Parar Áudio", this);
-    QAction* deleteAudio = new QAction(QIcon(":/images/icons/edit-delete.svg"), "Apagar Áudio", this);
-    menu->addAction( loadAudio );
-    menu->addAction( playAudio );
-    menu->addAction( stopAudio );
-    menu->addSeparator();
-    menu->addAction( deleteAudio );
-    menu->popup(button->mapToGlobal(pos));
+void ButtonHole::setAudioPath(const QString &path)
+{
+    if (text.isEmpty())
+        return;
 
-    connect(loadAudio, &QAction::triggered, this, [=]() {
-        QString filename = QFileDialog::getOpenFileName(this, tr("Carregar Audio"), QDir::homePath(), tr("Arquivos de Audio")+" (*.mp3 *.wav *.ogg *.flac *.mp4);;");
+    settings->setValue("buttonhole/btn_" + text, path);
+    updateAccessibility();
+    updateAppearance();
+}
 
-        if (!filename.isEmpty()) {
-            settings->setValue("buttonhole/btn_"+text, filename);
-            button->setStyleSheet("background-color: #fc0; color: #000;");
-        }
-    });
+void ButtonHole::clearAudio()
+{
+    setAudioPath(QString());
+}
 
-    connect(deleteAudio, &QAction::triggered, this, [=]() {
-        settings->setValue("buttonhole/btn_"+text, "");
+bool ButtonHole::hasAudio() const
+{
+    return !audioPath().isEmpty();
+}
+
+void ButtonHole::updateAccessibility()
+{
+    const QString path = audioPath();
+    const QString fileName = path.isEmpty() ? QString() : QFileInfo(path).fileName();
+
+    if (path.isEmpty()) {
+        button->setAccessibleName( tr("Cartucheira %1 — vazia").arg( text ) );
+        button->setAccessibleDescription( tr("Slot vazio. Clique com o botão direito para carregar um áudio ou use Enviar para cartucheira.") );
+        button->setToolTip( tr("Cartucheira %1 — vazio").arg( text ) );
+        return;
+    }
+
+    button->setAccessibleName( tr("Cartucheira %1 — %2").arg( text, fileName ) );
+    button->setAccessibleDescription( tr("Toca ou para %1. Arquivo: %2. Clique com o botão direito para mais opções.").arg( fileName, path ) );
+    button->setToolTip( tr("Cartucheira %1 — %2\nClique para tocar ou parar").arg( text, fileName ) );
+}
+
+void ButtonHole::updateAppearance()
+{
+    if (player->isPlaying())
+        return;
+
+    if (hasAudio())
+        button->setStyleSheet("background-color: #fc0; color: #000;");
+    else
         button->setStyleSheet("");
-    });
-
-    connect(playAudio, &QAction::triggered, this, [=]() {
-        buttonHoleClick();
-    });
-
-    connect(stopAudio, &QAction::triggered, this, [=]() {
-        buttonHoleStop();
-    });
 }
 
 void ButtonHole::buttonHoleClick()
 {
-    // /home/gutierre69/Documentos/Studio/EFEITOS/Brasil_sil_sil.mp3
-    filename = settings->value("buttonhole/btn_"+text).toString();
-    if(filename=="")
+    const QString path = audioPath();
+    if (path.isEmpty() || !QFile::exists(path))
         return;
 
     player->stop();
-    player->setSource( QUrl::fromLocalFile( filename ) );
+    player->setSource( QUrl::fromLocalFile( path ) );
     player->play();
+    emit playbackStarted(path);
 }
 
 void ButtonHole::buttonHoleStop()
 {
+    const bool wasPlaying = player->isPlaying();
     player->stop();
+    updateAppearance();
+    if (wasPlaying)
+        emit playbackStopped();
 }
 
 void ButtonHole::buttonHoleKeyPress()
@@ -109,7 +146,16 @@ void ButtonHole::flash()
         return;
     }
 
-    if(settings->value("buttonhole/btn_"+text).toString()!="") button->setStyleSheet("background-color: #fc0; color: #000;");
+    updateAppearance();
+}
+
+void ButtonHole::resizeEvent(QResizeEvent *event)
+{
+    QWidget::resizeEvent(event);
+    if (button) {
+        button->setGeometry(0, 0, QWidget::width(), QWidget::height());
+        button->setFont(font());
+    }
 }
 
 void ButtonHole::keyPressEvent(QKeyEvent *event){
