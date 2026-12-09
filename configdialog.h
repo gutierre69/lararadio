@@ -19,6 +19,9 @@ public:
     explicit ConfigDialog(QWidget *parent = nullptr);
     ~ConfigDialog();
 
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override;
+
 public slots:
     void accept();
     //void openFileDialog(QMouseEvent event);
@@ -27,6 +30,8 @@ private slots:
     void on_btn_searchMusicPath_clicked();
     void on_btn_searchJinglePath_clicked();
     void on_btn_searchTimePath_clicked();
+    void on_btn_searchRecordingPath_clicked();
+    void on_btn_openRecordings_clicked();
 
 private:
     Ui::ConfigDialog *ui;

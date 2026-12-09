@@ -7,7 +7,9 @@
 #include <QSplashScreen>
 #include <QTimer>
 #include <QObject>
-#include <QSharedMemory>
+#include <QLockFile>
+#include <QStandardPaths>
+#include <QDir>
 #include <QScreen>
 #include <QMessageBox>
 #include <csignal>
@@ -48,10 +50,16 @@ int main(int argc, char *argv[])
 
     QApplication a(argc, argv);
 
-    QSharedMemory sharedMemory;
-    sharedMemory.setKey("com.radiotools.lararadio.singleinstance");
-
-    if (!sharedMemory.create(1)) {
+    // Single-instance guard. QLockFile removes stale locks left behind when a
+    // previous instance crashed or was killed, so the application can always be
+    // started again (QSharedMemory kept a stale segment on SIGTERM/SIGSEGV and
+    // made every following launch exit silently).
+    QString lockDir = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
+    if (lockDir.isEmpty())
+        lockDir = QStandardPaths::writableLocation(QStandardPaths::TempLocation);
+    QLockFile instanceLock(QDir(lockDir).filePath("lararadio-single-instance.lock"));
+    instanceLock.setStaleLockTime(0); // detect staleness by PID, not by age
+    if (!instanceLock.tryLock(100)) {
         return 0;
     }
 

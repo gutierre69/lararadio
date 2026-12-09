@@ -82,6 +82,7 @@ qt_add_qml_module(appLaraRadio
         RESOURCES
         SOURCES vumeter.h vumeter.cpp
         SOURCES buttonhole.h buttonhole.cpp
+        SOURCES sessionrecorder.h sessionrecorder.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

@@ -9,6 +9,8 @@
 #include <QSettings>
 #include <QKeyEvent>
 
+class QResizeEvent;
+
 class ButtonHole : public QWidget
 {
     Q_OBJECT
@@ -18,21 +20,36 @@ class ButtonHole : public QWidget
 
         void setPositon(int newX, int newY);
         void setBtnText(QString newText);
+        QPushButton *buttonWidget() const { return button; }
+
+        QString slotLabel() const { return text; }
+        QString audioPath() const;
+        void setAudioPath(const QString &path);
+        void clearAudio();
+        bool hasAudio() const;
+        void setBuffer(QAudioBufferOutput *output);
+
+    signals:
+        void contextMenuRequested(const QPoint &globalPos);
+        void playbackStarted(const QString &path);
+        void playbackStopped();
 
     protected:
         void keyPressEvent(QKeyEvent *event) override;
+        void resizeEvent(QResizeEvent *event) override;
 
     public slots:
-        void bntContextMenu(QPoint pos);
         void buttonHoleClick();
         void buttonHoleStop();
         void buttonHoleKeyPress();
         void flash();
 
     private:
+        void updateAppearance();
+        void updateAccessibility();
+
         QPushButton *button;
 
-        QString filename = "";
         QString text = "";
         int x = 0;
         int y = 0;

@@ -2,6 +2,7 @@
 #include <QPainter>
 #include <QBrush>
 #include <QPaintEvent>
+#include <QRectF>
 
 VuMeter::VuMeter(QWidget *parent)
     : QWidget(parent)
@@ -30,12 +31,16 @@ void VuMeter::paintEvent(QPaintEvent *event)
     painter.setBrush(brush);
     painter.setPen(Qt::NoPen);
 
-    int spacing = 1;
-    int ledWidth = 5;
-    int ledHeight = 10;
+    // The design has 33 LEDs in a 200x10 strip. Derive the geometry from the
+    // current widget size so the meter remains proportional when the whole
+    // interface is scaled up for a maximized window.
+    const qreal pitch = qreal(width()) / 33.0;
+    const qreal ledWidth = pitch * 5.0 / 6.0;
+    const qreal spacing = pitch - ledWidth;
+    const qreal ledHeight = height();
 
     for (int i = 0; i < 33; ++i) {
-        QRect ledRect(i * (ledWidth + spacing), 0, ledWidth, ledHeight);
+        QRectF ledRect(i * (ledWidth + spacing), 0, ledWidth, ledHeight);
 
         QColor green_on = QColor(0, 255, 0);
         QColor green_off = QColor(0, 60, 0);
